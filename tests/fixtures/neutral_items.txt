@@ -1,0 +1,13 @@
+"neutral_items"
+{
+    "neutral_tiers"
+    {
+        "5"
+        {
+            "items"
+            {
+                "item_force_boots" "1"
+            }
+        }
+    }
+}

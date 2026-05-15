@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jaksamalisic/dota2-data-search-mcp",
+  "title": "Dota 2 Data Search",
+  "description": "Query a local Dota 2 SQLite database through exact SQL and semantic search tools.",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/YOUR_GITHUB_USER/YOUR_REPO/releases/download/v0.1.0/dota2-data-search.mcpb",
+      "fileSha256": "REPLACE_WITH_SHA256",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

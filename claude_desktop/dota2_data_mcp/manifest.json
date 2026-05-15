@@ -1,0 +1,83 @@
+{
+  "manifest_version": "0.3",
+  "name": "dota2-data-search",
+  "display_name": "Dota 2 Data Search",
+  "version": "0.1.0",
+  "description": "Search a local Dota 2 SQLite database with exact SQL and local semantic search.",
+  "long_description": "A local MCP bundle for exploring extracted Dota 2 data. It exposes two complementary capabilities: exact read-only SQL over the SQLite knowledge base, and local semantic search over heroes, abilities, and items using a bundled embedding runtime plus a user-supplied local ONNX model directory.",
+  "author": {
+    "name": "Jaksamalisic"
+  },
+  "keywords": [
+    "dota2",
+    "sqlite",
+    "semantic search",
+    "mcp",
+    "claude desktop"
+  ],
+  "server": {
+    "type": "python",
+    "entry_point": "claude_desktop/dota2_data_mcp/sdk_server.py",
+    "mcp_config": {
+      "command": "${user_config.python_bin}",
+      "args": [
+        "-m",
+        "claude_desktop.dota2_data_mcp.sdk_server",
+        "--db",
+        "${__dirname}/dota2.db",
+        "--model-dir",
+        "${user_config.model_dir}",
+        "--batch-size",
+        "${user_config.batch_size}",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "PYTHONPATH": "${__dirname}/claude_desktop/dota2_data_mcp/vendor/site-packages${pathSeparator}${__dirname}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "query_sqlite",
+      "description": "Execute a single read-only SQLite SELECT or WITH query against the local Dota 2 database for exact counts, joins, filters, and rankings."
+    },
+    {
+      "name": "semantic_search_sqlite",
+      "description": "Run local semantic search over heroes, abilities, and items using a bundled SQLite semantic index and a local embedding model."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ],
+    "runtimes": {
+      "python": ">=3.13,<4.0"
+    }
+  },
+  "user_config": {
+    "python_bin": {
+      "type": "string",
+      "title": "Python 3.13 Binary",
+      "description": "Absolute path to a Python 3.13 executable that can run the bundled MCP server.",
+      "required": true,
+      "default": "/opt/homebrew/bin/python3.13"
+    },
+    "model_dir": {
+      "type": "directory",
+      "title": "Embedding Model Directory",
+      "description": "Path to a local ONNX embedding model directory, such as fast-bge-small-en-v1.5.",
+      "required": true,
+      "default": "${HOME}/.cache/mastra/fastembed-models/fast-bge-small-en-v1.5"
+    },
+    "batch_size": {
+      "type": "number",
+      "title": "Embedding Batch Size",
+      "description": "Batch size used when the server builds or refreshes local semantic embeddings.",
+      "required": false,
+      "default": 64,
+      "min": 1,
+      "max": 512
+    }
+  }
+}

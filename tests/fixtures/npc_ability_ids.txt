@@ -1,0 +1,31 @@
+"DOTAAbilityIDs"
+{
+    "UnitAbilities"
+    {
+        "Locked"
+        {
+            "antimage_mana_break" "5003"
+            "antimage_blink" "5004"
+            "antimage_counterspell" "7314"
+            "antimage_mana_void" "5006"
+            "antimage_persectur" "9000"
+            "item_blink" "1"
+            "item_force_boots" "291"
+            "item_recipe_power_treads" "62"
+            "item_power_treads" "63"
+            "item_boots" "29"
+            "item_gloves" "30"
+            "item_belt_of_strength" "31"
+            "item_robe" "32"
+            "item_boots_of_elves" "33"
+            "item_recipe_trident" "275"
+            "item_trident" "275"
+            "item_kaya" "34"
+            "item_sange" "35"
+            "item_yasha" "36"
+            "item_kaya_and_sange" "37"
+            "item_sange_and_yasha" "38"
+            "item_yasha_and_kaya" "39"
+        }
+    }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "dota2-data-search",
+  "version": "0.1.0",
+  "description": "Bundle a local Dota 2 SQLite MCP server for exact SQL and semantic search in Codex.",
+  "author": {
+    "name": "Jaksamalisic"
+  },
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Dota 2 Data Search",
+    "shortDescription": "SQL and semantic search over local Dota 2 data",
+    "longDescription": "Adds a local MCP server that lets Codex query the bundled Dota 2 SQLite database with exact SQL and local semantic retrieval.",
+    "developerName": "Jaksamalisic",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Use Dota 2 Data Search to answer exact questions about heroes, items, and abilities.",
+      "Use Dota 2 Data Search semantic search first for fuzzy gameplay concepts, then verify with SQL."
+    ]
+  }
+}

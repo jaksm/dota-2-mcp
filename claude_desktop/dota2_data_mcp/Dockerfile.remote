@@ -1,0 +1,15 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+COPY claude_desktop/dota2_data_mcp/requirements-mcp-runtime.txt /tmp/requirements-mcp-runtime.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-mcp-runtime.txt
+
+COPY . /app
+
+EXPOSE 8000
+
+ENTRYPOINT ["./claude_desktop/dota2_data_mcp/run_dota2_data_mcp_sse.sh"]

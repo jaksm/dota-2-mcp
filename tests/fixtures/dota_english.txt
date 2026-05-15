@@ -1,0 +1,7 @@
+"lang"
+{
+    "Tokens"
+    {
+        "npc_dota_hero_antimage_hype" "Anti-Mage hype text."
+    }
+}

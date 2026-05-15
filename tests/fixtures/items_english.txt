@@ -1,0 +1,7 @@
+"lang"
+{
+    "Tokens"
+    {
+        "DOTA_Item_Little_Blink_Dagger" "Little Blink Dagger"
+    }
+}

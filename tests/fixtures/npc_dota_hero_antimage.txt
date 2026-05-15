@@ -1,0 +1,78 @@
+"DOTAAbilities"
+{
+    "antimage_mana_break"
+    {
+        "AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+        "AbilityUnitDamageType" "DAMAGE_TYPE_PHYSICAL"
+        "SpellImmunityType" "SPELL_IMMUNITY_ENEMIES_NO"
+        "HasScepterUpgrade" "1"
+        "AbilityValues"
+        {
+            "mana_per_hit"
+            {
+                "value" "25 30 35 40"
+            }
+            "mana_per_hit_pct"
+            {
+                "value" "1.8 2.7 3.6 4.5"
+                "display_type" "kManaPercentage"
+                "special_bonus_scepter" "+1.5"
+            }
+        }
+    }
+
+    "antimage_persectur"
+    {
+        "AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_INNATE_UI | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+        "Innate" "1"
+        "AbilityValues"
+        {
+            "move_slow_min"
+            {
+                "value" "12"
+            }
+        }
+    }
+
+    "antimage_blink"
+    {
+        "AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_POINT"
+        "AbilityCastPoint" "0.4 0.4 0.4 0.4"
+        "AbilityManaCost" "65 60 55 50"
+        "AbilityValues"
+        {
+            "AbilityCooldown"
+            {
+                "value" "10.5 9 7.5 6"
+            }
+            "AbilityCastRange"
+            {
+                "value" "875 950 1025 1100"
+            }
+        }
+    }
+
+    "antimage_counterspell"
+    {
+        "AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        "SpellDispellableType" "SPELL_DISPELLABLE_YES"
+        "HasShardUpgrade" "1"
+        "AbilityManaCost" "50"
+        "AbilityValues"
+        {
+            "AbilityCooldown"
+            {
+                "value" "15 11 7 3"
+            }
+        }
+    }
+
+    "antimage_mana_void"
+    {
+        "AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+        "AbilityType" "ABILITY_TYPE_ULTIMATE"
+        "AbilityManaCost" "100 150 200"
+        "AbilityCooldown" "70 70 70"
+        "AbilityCastRange" "600"
+    }
+}

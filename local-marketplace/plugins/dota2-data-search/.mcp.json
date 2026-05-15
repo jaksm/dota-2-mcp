@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "dota2-data-search": {
+      "command": "./run-local-mcp.sh"
+    }
+  }
+}

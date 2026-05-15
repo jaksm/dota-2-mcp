@@ -1,0 +1,151 @@
+"DOTAAbilities"
+{
+    "item_blink"
+    {
+        "AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_POINT"
+        "AbilityCastRange" "1200"
+        "AbilityCooldown" "15.0"
+        "AbilityManaCost" "0"
+        "ItemCost" "2250"
+        "ItemQuality" "component"
+        "AbilityValues"
+        {
+            "blink_range" "1200"
+            "blink_damage_cooldown" "3.0"
+        }
+    }
+
+    "item_force_boots"
+    {
+        "AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+        "AbilityUnitTargetTeam" "DOTA_UNIT_TARGET_TEAM_BOTH"
+        "AbilityCooldown" "8.0"
+        "AbilityManaCost" "75"
+        "AbilityCastRange" "750"
+        "ItemCost" "0"
+        "ItemPurchasable" "0"
+        "ItemQuality" "rare"
+        "AbilityValues"
+        {
+            "push_length" "600"
+            "move_speed" "115"
+        }
+    }
+
+    "item_recipe_power_treads"
+    {
+        "ItemCost" "0"
+        "ItemRecipe" "1"
+        "ItemResult" "item_power_treads"
+        "ItemRequirements"
+        {
+            "01" "item_boots*;item_gloves;item_belt_of_strength"
+            "04" "item_boots*;item_gloves;item_robe"
+            "06" "item_boots*;item_gloves;item_boots_of_elves"
+        }
+    }
+
+    "item_power_treads"
+    {
+        "AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+        "ItemCost" "1400"
+        "ItemQuality" "common"
+        "AbilityValues"
+        {
+            "bonus_attack_speed" "35"
+        }
+    }
+
+    "item_boots"
+    {
+        "ItemCost" "500"
+        "ItemQuality" "component"
+    }
+
+    "item_gloves"
+    {
+        "ItemCost" "450"
+        "ItemQuality" "component"
+    }
+
+    "item_belt_of_strength"
+    {
+        "ItemCost" "450"
+        "ItemQuality" "component"
+    }
+
+    "item_robe"
+    {
+        "ItemCost" "450"
+        "ItemQuality" "component"
+    }
+
+    "item_boots_of_elves"
+    {
+        "ItemCost" "450"
+        "ItemQuality" "component"
+    }
+
+    "item_recipe_trident"
+    {
+        "ItemCost" "1"
+        "ItemIsNeutralActiveDrop" "1"
+        "ItemPurchasable" "0"
+        "ItemRecipe" "1"
+        "ItemResult" "item_trident"
+        "ItemRequirements"
+        {
+            "01" "item_kaya;item_sange;item_yasha;"
+            "02" "item_kaya_and_sange;item_yasha;"
+        }
+    }
+
+    "item_trident"
+    {
+        "AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+        "ItemCost" "6301"
+        "ItemIsNeutralActiveDrop" "1"
+        "ItemPurchasable" "0"
+        "ItemQuality" "artifact"
+        "AbilityValues"
+        {
+            "bonus_strength" "30"
+        }
+    }
+
+    "item_kaya"
+    {
+        "ItemCost" "2050"
+        "ItemQuality" "epic"
+    }
+
+    "item_sange"
+    {
+        "ItemCost" "2050"
+        "ItemQuality" "epic"
+    }
+
+    "item_yasha"
+    {
+        "ItemCost" "2050"
+        "ItemQuality" "epic"
+    }
+
+    "item_kaya_and_sange"
+    {
+        "ItemCost" "4100"
+        "ItemQuality" "artifact"
+    }
+
+    "item_sange_and_yasha"
+    {
+        "ItemCost" "4100"
+        "ItemQuality" "artifact"
+    }
+
+    "item_yasha_and_kaya"
+    {
+        "ItemCost" "4100"
+        "ItemQuality" "artifact"
+    }
+}

@@ -1,0 +1,52 @@
+"DOTAHeroes"
+{
+    "npc_dota_hero_base"
+    {
+        "HeroID" "0"
+        "Enabled" "0"
+        "Ability1" ""
+    }
+
+    "npc_dota_hero_antimage"
+    {
+        "HeroID" "1"
+        "Enabled" "1"
+        "Role" "Carry,Escape,Nuker"
+        "AttributePrimary" "DOTA_ATTRIBUTE_AGILITY"
+        "AttackCapabilities" "DOTA_UNIT_CAP_MELEE_ATTACK"
+        "AttributeBaseStrength" "21"
+        "AttributeStrengthGain" "1.6"
+        "AttributeBaseAgility" "24"
+        "AttributeAgilityGain" "2.8"
+        "AttributeBaseIntelligence" "12"
+        "AttributeIntelligenceGain" "1.8"
+        "StatusHealth" "120"
+        "StatusMana" "75"
+        "ArmorPhysical" "-1"
+        "AttackDamageMin" "29"
+        "AttackDamageMax" "33"
+        "AttackRange" "150"
+        "BaseAttackSpeed" "100"
+        "MovementSpeed" "295"
+        "MovementTurnRate" "0.6"
+        "VisionDaytimeRange" "1800"
+        "VisionNighttimeRange" "800"
+        "CMEnabled" "1"
+        "Legs" "2"
+        "workshop_guide_name" "Anti-Mage"
+        "Ability1" "antimage_mana_break"
+        "Ability2" "antimage_blink"
+        "Ability3" "antimage_counterspell"
+        "Ability4" "generic_hidden"
+        "Ability5" "antimage_persectur"
+        "Ability6" "antimage_mana_void"
+        "Ability10" "special_bonus_hp_regen_3"
+    }
+
+    "npc_dota_hero_unreleased"
+    {
+        "HeroID" "999"
+        "Enabled" "0"
+        "Ability1" ""
+    }
+}

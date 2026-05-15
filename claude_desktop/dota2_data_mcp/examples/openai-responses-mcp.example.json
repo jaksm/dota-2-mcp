@@ -1,0 +1,19 @@
+{
+  "model": "o3-deep-research",
+  "input": "Find items that help reposition teammates and verify the best candidates with SQL.",
+  "tools": [
+    {
+      "type": "mcp",
+      "server_label": "dota2-data-search",
+      "server_url": "https://YOUR_DOMAIN/sse/",
+      "allowed_tools": [
+        "semantic_search_sqlite",
+        "query_sqlite"
+      ],
+      "require_approval": "never"
+    }
+  ],
+  "reasoning": {
+    "summary": "auto"
+  }
+}

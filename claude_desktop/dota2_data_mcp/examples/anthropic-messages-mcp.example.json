@@ -1,0 +1,27 @@
+{
+  "model": "claude-opus-4-7",
+  "max_tokens": 1000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Find items that help reposition teammates and verify the best candidates with SQL."
+    }
+  ],
+  "mcp_servers": [
+    {
+      "type": "url",
+      "url": "https://YOUR_DOMAIN/sse/",
+      "name": "dota2-data-search",
+      "authorization_token": "YOUR_TOKEN_IF_NEEDED"
+    }
+  ],
+  "tools": [
+    {
+      "type": "mcp_toolset",
+      "mcp_server_name": "dota2-data-search"
+    }
+  ],
+  "betas": [
+    "mcp-client-2025-11-20"
+  ]
+}

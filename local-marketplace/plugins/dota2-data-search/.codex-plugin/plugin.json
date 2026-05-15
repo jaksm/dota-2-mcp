@@ -1,0 +1,24 @@
+{
+  "name": "dota2-data-search",
+  "version": "0.1.0",
+  "description": "Search local Dota 2 SQLite data with exact SQL and semantic retrieval.",
+  "author": {
+    "name": "Jaksamalisic"
+  },
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Dota 2 Data Search",
+    "shortDescription": "SQL and semantic search over local Dota 2 data",
+    "longDescription": "Adds a local MCP server for exact SQL and semantic search over the extracted Dota 2 SQLite database.",
+    "developerName": "Jaksamalisic",
+    "category": "Coding",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Answer exact Dota 2 hero, item, and ability questions with SQL.",
+      "Use semantic search for fuzzy gameplay concepts, then verify with SQL."
+    ],
+    "composerIcon": "./assets/dota2-data-mark.svg"
+  }
+}
