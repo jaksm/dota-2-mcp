@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getData, getEntity } from "@/lib/data";
 import { searchDocuments } from "@/lib/search";
-import type { EntityType } from "@/lib/types";
+import type { EntityType, SearchHit, SemanticDocument } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -168,12 +168,12 @@ function callTool(params: Record<string, unknown> | undefined) {
     const query = stringArg(args, "query");
     const entityTypes = entityTypeArrayArg(args.entityTypes);
     const limit = numberArg(args, "limit", 12);
-    const hits = searchDocuments(getData().semanticDocuments, query, entityTypes, limit);
+    const results = formatSearchHits(searchDocuments(getData().semanticDocuments, query, entityTypes, limit));
     return toolJson({
       query,
       entityTypes,
-      count: hits.length,
-      hits
+      count: results.length,
+      results
     });
   }
 
@@ -184,8 +184,10 @@ function callTool(params: Record<string, unknown> | undefined) {
     if (!entity) {
       throw new Error(`No ${entityType} found with id ${entityId}.`);
     }
-    const documents = getData().semanticDocuments.filter(
-      (document) => document.entityType === entityType && document.entityId === entityId
+    const documents = formatEntityDocuments(
+      getData().semanticDocuments.filter(
+        (document) => document.entityType === entityType && document.entityId === entityId
+      )
     );
     return toolJson({ entityType, entity, documents });
   }
@@ -202,6 +204,29 @@ function callTool(params: Record<string, unknown> | undefined) {
   }
 
   throw new Error(`Unknown tool: ${name}`);
+}
+
+function formatSearchHits(hits: SearchHit[]) {
+  return hits.map((hit) => ({
+    name: hit.title,
+    entityType: hit.entityType,
+    entityId: hit.entityId,
+    roles: stringArrayMetadata(hit.metadata.roles),
+    attribute: stringMetadata(hit.metadata.primary_attribute),
+    attackType: stringMetadata(hit.metadata.attack_type),
+    capabilities: stringArrayMetadata(hit.metadata.capabilities),
+    summary: hit.summaryText,
+    score: hit.score,
+    matchedTerms: hit.matchedTerms
+  }));
+}
+
+function formatEntityDocuments(documents: SemanticDocument[]) {
+  return documents.map((document) => ({
+    documentKind: document.documentKind,
+    title: document.title,
+    summary: document.summaryText
+  }));
 }
 
 function readResource(params: Record<string, unknown> | undefined) {
@@ -335,16 +360,25 @@ function jsonRpcResponse(
   );
 }
 
-function toolJson(payload: unknown) {
+function toolJson(payload: Record<string, unknown>) {
   return {
     content: [
       {
         type: "text",
-        text: JSON.stringify(payload, null, 2)
+        text: JSON.stringify(payload)
       }
     ],
+    structuredContent: payload,
     isError: false
   };
+}
+
+function stringMetadata(input: unknown) {
+  return typeof input === "string" ? input : null;
+}
+
+function stringArrayMetadata(input: unknown) {
+  return Array.isArray(input) ? input.filter((value): value is string => typeof value === "string") : [];
 }
 
 function readArguments(input: unknown): ToolCallArguments {
