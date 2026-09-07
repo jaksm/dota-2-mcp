@@ -12,8 +12,8 @@
     "export:data": "node scripts/export-dota-data.mjs"
   },
   "dependencies": {
-    "@next/third-parties": "^15.3.2",
-    "next": "^15.3.2",
+    "@next/third-parties": "^16.3.0",
+    "next": "^16.3.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
